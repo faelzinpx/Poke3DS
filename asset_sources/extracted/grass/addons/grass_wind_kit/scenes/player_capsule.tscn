@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://addons/grass_wind_kit/scenes/player_capsule.gd" id="1_e"]
+[ext_resource type="Script" path="res://addons/grass_wind_kit/wind/wind_pusher_3d.gd" id="2_e"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.35
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.86, 0.34, 0.15, 1)
+roughness = 0.6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3"]
+material = SubResource("StandardMaterial3D_2")
+radius = 0.35
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(0.1, 0.12, 0.2, 1)
+roughness = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = SubResource("StandardMaterial3D_4")
+size = Vector3(0.42, 0.16, 0.18)
+
+[node name="PlayerCapsule" type="CharacterBody3D"]
+script = ExtResource("1_e")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, -0, 1, 0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Capsule" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, -0, 1, 0, 0.8, 0)
+mesh = SubResource("CapsuleMesh_3")
+
+[node name="Visor" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, -0, 1, 0, 1.25, -0.27)
+mesh = SubResource("BoxMesh_5")
+
+[node name="WindPusher3D" type="Node3D" parent="."]
+script = ExtResource("2_e")
+radius = 1.0
+
+[node name="CameraPivot" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+current = true
+fov = 62.0
+far = 250.0

@@ -1,0 +1,57 @@
+[
+  {
+    "file": "grass.zip",
+    "bytes": 115524,
+    "sha256": "fe0216b6844addaeab0c773309a0762b10e889699fdaa4908fb45c58ac5303db"
+  },
+  {
+    "file": "cliffs.fbx",
+    "bytes": 97964,
+    "sha256": "6d2cc7c5bd1379c6d720ae737aa34873f9e6d09fb0cd26a526a3d6c7d04439de"
+  },
+  {
+    "file": "palette.png",
+    "bytes": 293507,
+    "sha256": "d05ddd482a29f9186c76dd882a94f962cfa89c4c0fae2e4f1c465b8b8552cfdd"
+  },
+  {
+    "file": "village.zip",
+    "bytes": 161003471,
+    "sha256": "e60dea67c10f30dccccfbff92a7933f5ea5cfe99be0e2a0fa5118cceabeec5c4"
+  },
+  {
+    "file": "nature.zip",
+    "bytes": 104088529,
+    "sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9"
+  },
+  {
+    "file": "sky.zip",
+    "bytes": 771959,
+    "sha256": "a3cf55c0191a5e6633e5035dd67890442b8d4e5da1c60a2a9ee9de53750df7a6"
+  },
+  {
+    "file": "terrain3d.zip",
+    "bytes": 45665295,
+    "sha256": "51b78bc758f5759cbc8eaaab14e5cf4e8661717e265fdd760f5abf945f15b243"
+  },
+  {
+    "file": "asset_placer.zip",
+    "bytes": 189472,
+    "sha256": "bc7ffb5e82961fe19813ead82457632ab7a8887e8921b5fa324f54f3ece7caa3"
+  },
+  {
+    "file": "snow_10.png",
+    "bytes": 396103,
+    "sha256": "a4d65e8bd749c882e1656bac2116eb0d515e71f0d643e7eeb2291d1c19b0239f"
+  },
+  {
+    "file": "snow_9.png",
+    "bytes": 396103,
+    "sha256": "a4d65e8bd749c882e1656bac2116eb0d515e71f0d643e7eeb2291d1c19b0239f"
+  },
+  {
+    "file": "bone_cloth.zip",
+    "bytes": 11912134,
+    "sha256": "b607fe0cb752d3004b6d55741a21b61802d20e8607785c32c5034100ce0a4521"
+  }
+]

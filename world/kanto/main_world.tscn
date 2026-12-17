@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://world/kanto/region.scn" id="1"]
+
+[ext_resource type="Script" path="res://world/kanto/clima.gd" id="2"]
+
+
+
+[ext_resource type="Script" path="res://world/avatar/preview.gd" id="3"]
+
+[ext_resource type="Script" path="res://world/avatar/player.gd" id="4"]
+
+[ext_resource type="Script" path="res://world/kanto/mobiliario.gd" id="5"]
+[ext_resource type="PackedScene" path="res://world/kanto/alvorada.scn" id="6"]
+
+[ext_resource type="Script" path="res://world/kanto/nevasca.gd" id="7"]
+[node name="Kanto" instance=ExtResource("1")]
+
+[node name="SerraAlvorada" parent="." instance=ExtResource("6")]
+
+[node name="Nevasca" type="Node3D" parent="."]
+script = ExtResource("7")
+
+[node name="Clima" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="ProvaAvatar" type="CanvasLayer" parent="."]
+script = ExtResource("3")
+
+[node name="Mobiliario" type="Node" parent="."]
+script = ExtResource("5")
+
+[node name="Jogador" type="CharacterBody3D" parent="."]
+script = ExtResource("4")
+
+
+
+

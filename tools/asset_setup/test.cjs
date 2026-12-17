@@ -1,0 +1,1 @@
+const fs=require('fs');(async()=>{let r=await fetch('https://quaternius.itch.io/api/1/x/wharf/latest');for(let [h,p,id] of [['quaternius','stylized-nature-megakit','11055123']]){let r=await fetch(`https://${h}.itch.io/${p}/file/${id}`,{method:'POST'});console.log(r.status,await r.text())}})();

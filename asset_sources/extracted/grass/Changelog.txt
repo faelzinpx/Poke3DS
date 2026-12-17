@@ -1,0 +1,6 @@
+Changelog
+
+v1.0.1 (2026-11-07) README license line now matches LICENSE.txt. No shader behaviour changed.
+v1.0 (2026-11-07) License file now carries the MIT notice for the hash function adapted from
+  David Hoskins "Hash without Sine" (credit comments added above it). No shader behaviour changed.
+v1.0 (2026-10-19) first release

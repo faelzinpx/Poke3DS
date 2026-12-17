@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/grass_wind_kit/shaders/grass.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/base_color = Color(0.09, 0.27, 0.09, 1)
+shader_parameter/tip_color = Color(0.58, 0.9, 0.36, 1)
+shader_parameter/patch_color = Color(0.8, 0.93, 0.42, 1)
+shader_parameter/patch_amount = 0.35
+shader_parameter/dry_tip_color = Color(0.9, 0.92, 0.55, 1)
+shader_parameter/dry_tip_chance = 0.04
+shader_parameter/translucency = 0.45
+shader_parameter/gust_highlight = 0.25
+shader_parameter/tip_emission = 0

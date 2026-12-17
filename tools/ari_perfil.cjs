@@ -1,0 +1,8 @@
+const fs=require('fs'),b=fs.readFileSync('blender/projects/AriPerfil.glb')
+const end=20+b.readUInt32LE(12), doc=JSON.parse(b.toString('utf8',20,end))
+for(const n of doc.nodes) n.name=n.name.replace(/\.\d{3}$/,'')
+if(new Set(doc.nodes.map(n=>n.name)).size!==doc.nodes.length||doc.meshes.length!==92)throw Error('Unexpected modular rig')
+const json=Buffer.from(JSON.stringify(doc))
+if(json.length>end-20)throw Error('Unexpected header size')
+b.fill(32,20,end);json.copy(b,20)
+fs.writeFileSync('world/avatar/AriPerfil.glb',b)

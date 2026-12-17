@@ -1,0 +1,15 @@
+.godot/
+.godot_*_cache/
+*.blend[0-9]*
+/build/
+/builds/
+/dist/
+*.log
+*.tmp
+*.swp
+Thumbs.db
+desktop.ini
+.env
+.env.*
+!.env.example
+/.codex/config.local.toml

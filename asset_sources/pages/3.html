@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Godot Editor plugin for fast 3D asset placement, organization, and scene population with snapping, palettes, and collections.">
+	<title>Godot Asset Placer - Godot Asset Store</title>
+	<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="/static/base.css">
+	<link rel="stylesheet" href="/static/style/main.css">
+	<link rel="stylesheet" href="/static/style/nav.css">
+	<link rel="stylesheet" href="/static/style/asset-dashboard.css">
+	<link rel="stylesheet" href="/static/style/asset-item.css">
+	<link rel="stylesheet" href="/static/style/generic-form.css">
+	<link rel="stylesheet" href="/static/style/popup.css">
+	<link rel="stylesheet" href="/static/style/tags.css">
+	<link rel="stylesheet" href="/static/style/page/library.css">
+	<link rel="stylesheet" href="/static/style/page/search.css">
+	<link rel="stylesheet" href="/static/style/code-hilite.css">
+    <link rel="stylesheet" href="/static/style/heroicon.css">
+
+	<script src="/static/js/htmx.js"></script>
+	<script src="/static/js/tiny-slider.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "@/ticket-details": "/static/js/modules/ticket-details.js"
+            }
+        }
+    </script>
+
+	<meta property="og:site_name" content="Godot Asset Store">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Godot Asset Placer - Godot Asset Store">
+	<meta property="og:description" content="Godot Editor plugin for fast 3D asset placement, organization, and scene population with snapping, palettes, and collections.">
+	<meta property="og:image" content="https://asset-store-prod.fra1.digitaloceanspaces.com/assets/744/Thumbnail4.jpg">
+
+	<meta name="twitter:card" content="summary_large_image">
+	<!-- Analytics -->
+	<script defer data-domain="store-beta.godotengine.org" src="https://plausible.godot.foundation/js/script.file-downloads.hash.outbound-links.pageview-props.tagged-events.js"></script>
+	<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+</head>
+
+<body>
+	<noscript style="display: block; margin-top: 68px; background-color: #f8d7da; color: #721c24; padding: 1rem; margin-bottom: -68px; text-align: center;">
+		<p>JavaScript is disabled in your browser. Some features of this site may not work properly.</p>
+	</noscript>
+	
+	
+<nav id="main-nav">
+	<div class="wrapper">
+		<div class="logo-wrapper">
+			<a href="/">
+				<picture>
+					<source media="(max-width: 768px)" srcset="/static/favicon.svg">
+					<img class="logo" src="/static/images/nav-logo.svg" alt="Godot Asset Store">
+				</picture>
+			</a>
+			<a href="/roadmap">
+				<img class="beta" src="/static/images/beta.svg" alt="(Beta)">
+			</a>
+		</div>
+		<!-- search bar -->
+		
+			<form action="/search/" method="get" class="search-form" autocomplete="off">
+				<div class="search-wrapper">
+					<svg class="magnifying-glass" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
+					<input type="text" name="query" placeholder="Search" class="search-autocomplete" autocomplete="off">
+				</div>
+			</form>
+		
+		<!-- navigation links -->
+		<div class="navigation-links">
+			<a class="upload-asset desktop" href="/asset/new/">Upload Asset</a>
+			
+			<div class="dropdown">
+				<a href="/login" class="dd-button-view logged-out">
+					<p class="desktop">Log in</p>
+					<img src="/static/images/user.svg" alt="User" class="user-icon">
+				</a>
+			</div>
+			
+            <script type="module">
+				// Close the dropdown if the user clicks outside of it.
+				window.addEventListener("click", (event) => {
+					if (event.target.closest('.dd-button-view') != null) {
+                        return;
+                    }
+                    const dropdownElements = Array.from(document.getElementsByClassName("dropdown-content"));
+                    for (const dropdownElement of dropdownElements) {
+                        dropdownElement.classList.remove('show');
+                    }
+                });
+			</script>
+		</div>
+	</div>
+</nav>
+
+	
+<style>
+	.dismissable-notice {
+		margin-top: 58px;
+		background-color: #f8d7da;
+		color: #721c24;
+		padding: 1rem;
+		margin-bottom: -68px;
+		text-align: center;
+		position: relative;
+	}
+	.dismissable-notice-close {
+		position: absolute !important;
+		top: -2px !important;
+		right: 10px !important;
+		background: none !important;
+		border: none !important;
+		font-size: 20px !important;
+		cursor: pointer !important;
+		color: #3d3d3d !important;
+	}
+</style>
+<div id="redirect-banner" class="dismissable-notice" style="display: none;">
+	<p>We have redirected you to our new domain: <a href='https://store.godotengine.org/'>store.godotengine.org</a>. Please update your bookmarks!</p>
+    
+	    <button id="redirect-banner-close" class="dismissable-notice-close">&times;</button>
+	
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+		const notice = document.getElementById("redirect-banner");
+        const closeButton = document.getElementById("redirect-banner-close");
+        closeButton.addEventListener("click", function() {
+			notice.style.display = "none";
+		});
+	});
+</script>
+
+	
+		
+	
+
+<link rel="stylesheet" href="/static/style/page/asset.css">
+
+<main class="asset">
+	<section class="content-column">
+
+		
+		
+
+		
+<link rel="stylesheet" href="/static/style/page/asset.css">
+
+<div class="panel">
+    <div class="media-big" onclick="resizeMedia()">
+        
+			
+ 	        	<iframe width="560" height="315" src="https://www.youtube.com/embed/fW-VmrJkJEo" title="Video Player" style="border: 0px;" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+			
+        
+    </div>
+    <div class="modal" onclick="handleModalClick(event)">
+        <span class="close" onclick="closeModal()">&times;</span>
+    </div>
+    <div class="media-selector" tabindex="1">
+		
+            <div class="media-item selected" data-video="https://www.youtube.com/embed/fW-VmrJkJEo">
+                <img src="https://img.youtube.com/vi/fW-VmrJkJEo/0.jpg" alt="Video thumbnail" loading="lazy">
+                <span class="play"></span>
+            </div>
+		
+
+        
+        <div class="media-item ">
+            <img src="https://asset-store-prod.fra1.digitaloceanspaces.com/assets/744/Preview_11.jpg" alt="Media thumbnail" loading="lazy">
+        </div>
+        
+        <div class="media-item ">
+            <img src="https://asset-store-prod.fra1.digitaloceanspaces.com/assets/744/Preview_2.png" alt="Media thumbnail" loading="lazy">
+        </div>
+        
+        <div class="media-item ">
+            <img src="https://asset-store-prod.fra1.digitaloceanspaces.com/assets/744/Preview_3.png" alt="Media thumbnail" loading="lazy">
+        </div>
+        
+        <div class="media-item ">
+            <img src="https://asset-store-prod.fra1.digitaloceanspaces.com/assets/744/Preview_4.png" alt="Media thumbnail" loading="lazy">
+        </div>
+        
+        <div class="media-item ">
+            <img src="https://asset-store-prod.fra1.digitaloceanspaces.com/assets/744/Preview_51.jpg" alt="Media thumbnail" loading="lazy">
+        </div>
+        
+        <div class="media-item ">
+            <img src="https://asset-store-prod.fra1.digitaloceanspaces.com/assets/744/Preview_61.jpg" alt="Media thumbnail" loading="lazy">
+        </div>
+        
+        <div class="media-item ">
+            <img src="https://asset-store-prod.fra1.digitaloceanspaces.com/assets/744/Preview_7.jpg" alt="Media thumbnail" loading="lazy">
+        </div>
+        
+        <div class="media-item ">
+            <img src="https://asset-store-prod.fra1.digitaloceanspaces.com/assets/744/Preview_11-2.jpg" alt="Media thumbnail" loading="lazy">
+        </div>
+        
+
+        
+    </div>
+</div>
+
+<script>
+    const mediaItems = document.querySelectorAll('.media-item');
+    const media = document.querySelector('.media-big');
+    const modal = document.querySelector('.modal');
+    let selectedMedia = media.querySelector('img, iframe');
+    let currentIndex = 0;
+    let resizedMedia = null;
+
+    if (mediaItems.length <= 1) {
+        document.querySelector('.media-selector').style.display = 'none';
+    }
+
+    function showIndex(index) {
+        currentIndex = index;
+        const item = mediaItems[currentIndex];
+
+        mediaItems.forEach(i => i.classList.remove('selected'));
+        item.classList.add('selected');
+
+        item.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+
+        media.innerHTML = '';
+
+        if (item.dataset.video) {
+            const isYoutube = item.dataset.video.match(/youtube/);
+            const iframe = document.createElement('iframe');
+            iframe.width = 560;
+            iframe.height = 315;
+            iframe.src = item.dataset.video;
+			if (isYoutube) {
+				iframe.frameBorder = 0;
+				iframe.title = 'YouTube video player';
+				iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+				iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+				iframe.allowFullscreen = true;
+			} else {
+				iframe.title="Video Player"
+				iframe.style="border: 0px;"
+				iframe.allow="fullscreen"
+				iframe.sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
+			}
+            media.appendChild(iframe);
+            selectedMedia = iframe;
+        } else {
+            const img = document.createElement('img');
+            img.className = 'image';
+            img.src = item.querySelector('img').src;
+            img.alt = "Media preview";
+            media.appendChild(img);
+            selectedMedia = img;
+        }
+
+        if (resizedMedia) {
+            resizedMedia.remove();
+            resizedMedia = modal.appendChild(selectedMedia.cloneNode(true));
+        }
+    }
+
+    mediaItems.forEach((item, index) => {
+        item.addEventListener('click', () => showIndex(index));
+    });
+
+    window.addEventListener('keydown', (e) => {
+        if (e.code === "Escape") {
+            closeModal();
+        } else if (e.code === "ArrowRight" && currentIndex < mediaItems.length - 1) {
+            showIndex(currentIndex + 1);
+        } else if (e.code === "ArrowLeft" && currentIndex > 0) {
+            showIndex(currentIndex - 1);
+        }
+    });
+
+    function resizeMedia() {
+        if (!selectedMedia) return;
+        resizedMedia = modal.appendChild(selectedMedia.cloneNode(true));
+        modal.style.display = "flex";
+    }
+
+    function handleModalClick(e) {
+        if (e.target === modal) {
+            closeModal();
+        }
+    }
+
+    function closeModal() {
+        if (resizedMedia) {
+            resizedMedia.remove();
+            resizedMedia = null;
+        }
+        modal.style.display = "none";
+    }
+</script>
+
+		<div class="modal" onclick="handleModalClick(event)">
+			<span class="close" onclick="closeModal()">&times;</span>
+		</div>
+
+		<div class="body-editor">
+            <div class="tabs">
+                <div class="tab input-themed active" data-content-id="asset-description-tab">Description</div>
+                <div class="tab" data-content-id="asset-changelog-tab">Changelog</div>
+				<div class="tab" data-content-id="asset-reviews-tab">Reviews <span>(9)</span></div>
+            </div>
+            <div class="tab-content active" id="asset-description-tab">
+                <div class="panel padded" id="about">
+					<div class="asset-body" id="description"><p><a href="https://discord.gg/UyYCp53Hym"><img src="https://dcbadge.limes.pink/api/server/https://discord.gg/UyYCp53Hym" alt=""></a></p>
+<p>Godot Asset Placer is a Godot 4 Editor plugin built for level design and scene population. It gives you a dedicated dock to browse, organize, and place 3D assets
+without hunting through the FileSystem or duplicating scenes by hand.</p>
+<p>Sync asset folders from your project, then place props with a live viewport preview. Assets snap to collision surfaces, an infinite placement plane, or Terrain3D
+terrain. Rotate, scale, and translate the preview before placing (mouse wheel + axis shortcuts), with optional random rotation/scale and grid snapping for
+natural, varied layouts.</p>
+<h2>Organization &amp; workflow</h2>
+<ul>
+<li>Collections — group trees, rocks, buildings, etc.; filter and batch-manage assignments</li>
+<li>Asset palettes — numbered slots (1–0) for your most-used assets</li>
+<li>Folder rules — auto-assign collections or filter by filename when syncing folders</li>
+<li>Auto-grouping — place assets under nodes named after their primary collection</li>
+<li>Parent from selection — place as siblings under the currently selected Node3D</li>
+</ul>
+<h2>Instancing Modes</h2>
+<ul>
+<li>Individual scenes preserving their interactions and dynamic behaviours</li>
+<li>MultiMesh Instancing - best for spawning large amount of static props like foliage using Godots MultiMeshInstance3D</li>
+</ul>
+<h2>Placement modes</h2>
+<ul>
+<li>Surface collisions (default) — raycast onto existing physics/collision geometry</li>
+<li>Plane placement — infinite plane at a configurable height and normal</li>
+<li>Terrain3D — align placement with Terrain3D surfaces</li>
+</ul>
+<h2>Additional tools</h2>
+<ul>
+<li>In-place transform mode for existing scene nodes (Shift+E by default)</li>
+<li>Random asset placement from the filtered list</li>
+<li>Normal alignment and bottom/origin placement options</li>
+<li>Undo/redo integration</li>
+<li>Customizable key bindings, preview materials, transform steps, and update channel (Stable/Beta/Alpha)</li>
+<li>In-editor updates from GitHub releases</li>
+</ul>
+<p>Supported formats: tscn, scn, glb, gltf, obj, fbx, blend</p>
+<p>Ideal for environment artists, level designers, and anyone populating large 3D scenes in Godot 4.3+.</p></div>
+				</div>
+            </div>
+			<div class="tab-content" id="asset-changelog-tab">
+				
+
+	<select id="changelog-version-dropdown" autocomplete="off">
+		
+			<option data-id="9222" data-version="1.7.2" data-version-changes="&lt;h2&gt;1.7.2&lt;/h2&gt;
+&lt;h3&gt;🐛 Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fixed brush placement discarding randomized rotation on the X/Z axes. Placed assets now retain their preview rotation and scale, including randomized tilt when aligning to surface normals.&lt;/li&gt;
+&lt;li&gt;Fixed asset placement accepting missed surface rays, preventing accidental placement when the cursor is not over a valid surface while preserving valid hits at the world origin. Thanks to Hell alarm for the contribution (&lt;a href=&#34;https://github.com/levinzonr/godot-asset-placer/pull/123&#34;&gt;#123&lt;/a&gt;, fixes &lt;a href=&#34;https://github.com/levinzonr/godot-asset-placer/issues/122&#34;&gt;#122&lt;/a&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+" data-version-date="2026-12-03 22:14:39">Version – 1.7.2</option>
+		
+			<option data-id="9135" data-version="1.7.1" data-version-changes="&lt;h2&gt;1.7.1&lt;/h2&gt;
+&lt;h3&gt;🐛 Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fixed Asset Placer keyboard shortcuts triggering during 3D free-look navigation, both while holding the right mouse button and when free look is toggled with &lt;code&gt;Shift+F&lt;/code&gt;. Existing key bindings are preserved. Thanks to &lt;a href=&#34;https://github.com/ErikGS&#34;&gt;@ErikGS&lt;/a&gt; for the contribution (&lt;a href=&#34;https://github.com/levinzonr/godot-asset-placer/pull/121&#34;&gt;#121&lt;/a&gt;, fixes &lt;a href=&#34;https://github.com/levinzonr/godot-asset-placer/issues/114&#34;&gt;#114&lt;/a&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+" data-version-date="2026-12-01 21:37:04">Version – 1.7.1</option>
+		
+			<option data-id="8556" data-version="1.7.0" data-version-changes="&lt;h2&gt;1.7.0&lt;/h2&gt;
+&lt;p&gt;Version &lt;strong&gt;1.7.0&lt;/strong&gt; introduces &lt;strong&gt;MultiMesh instancing&lt;/strong&gt; for repeated static geometry, &lt;strong&gt;orthographic placement&lt;/strong&gt;, persistent placement options, and faster browsing of large asset libraries.&lt;/p&gt;
+&lt;h3&gt;✨ New Features&lt;/h3&gt;
+&lt;h4&gt;🌿 MultiMesh Instancing&lt;/h4&gt;
+&lt;p&gt;Choose between &lt;strong&gt;Individual Scene&lt;/strong&gt; (the existing default) and &lt;strong&gt;MultiMesh&lt;/strong&gt; in Placement Options, or press &lt;strong&gt;V&lt;/strong&gt; to switch modes.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Batch repeated static geometry&lt;/strong&gt; — Place foliage, rocks, and decorative props without creating a separate scene instance for every copy.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Use your existing assets&lt;/strong&gt; — Supported &lt;code&gt;MeshInstance3D&lt;/code&gt; nodes are extracted automatically, preserving nested transforms, mesh materials, and surface material overrides. Assets with multiple mesh nodes produce a separate batch for each mesh node.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Single placement and brush painting&lt;/strong&gt; — Both modes support snapping, randomized rotation and scale, and surface normal alignment across Surface, Plane, and Terrain3D placement.&lt;/li&gt;
+
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;⚠️ Limitations:&lt;/strong&gt; MultiMesh copies static mesh visuals only, not collision, scripts, animation, or other non-mesh content.&lt;/p&gt;
+&lt;h4&gt;📐 Orthographic Placement&lt;/h4&gt;
+&lt;p&gt;Added support to Place and transform assets in standard &lt;strong&gt;Top, Front, and Side&lt;/strong&gt; views, as well as free-look orthographic views&lt;/p&gt;
+&lt;h4&gt;💾 Persistent Placement Options&lt;/h4&gt;
+&lt;p&gt;Placement options are now automatically saved and restored across editor restarts&lt;/p&gt;
+&lt;h4&gt;🖌️ Brush Controls&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Alt + Mouse Wheel Up/Down&lt;/strong&gt; — Increase/decrease brush size.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Alt + Shift + Mouse Wheel Up/Down&lt;/strong&gt; — Increase/decrease brush density.&lt;/li&gt;
+&lt;li&gt;Both shortcuts are configurable in Settings.&lt;/li&gt;
+&lt;li&gt;Added a &lt;strong&gt;Max Brush Size&lt;/strong&gt; preference to configure the brush size slider&#39;s upper limit. The default maximum is now &lt;strong&gt;20&lt;/strong&gt;, down from &lt;strong&gt;200&lt;/strong&gt;, for finer slider control.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;⚡ Performance&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Reworked the Asset Library panel to recycle and reuse item views while scrolling instead of rendering the entire library at once, improving browsing performance for large libraries.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;🛠️ Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Added an &lt;strong&gt;Asset Placer&lt;/strong&gt; toggle button to the 3D editor toolbar, with a Settings option to show or hide it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Toggle Asset Placer&lt;/strong&gt; is now unassigned by default instead of &lt;code&gt;Shift+A&lt;/code&gt;. Existing saved bindings are preserved; configure or clear the shortcut in Settings.&lt;/li&gt;
+&lt;li&gt;Shortcut buttons now support &lt;strong&gt;right-click to unassign&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;🐛 Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fixed OBJ asset previews failing because imported mesh resources were treated as scenes. Mesh resources are now wrapped in &lt;code&gt;MeshInstance3D&lt;/code&gt; for preview and supported by both instancing modes.&lt;/li&gt;
+&lt;li&gt;Fixed single-asset placement skipping randomized rotation and scale. Randomization now applies to the initial preview and subsequent previews, with manual transforms applied afterward.&lt;/li&gt;
+&lt;li&gt;Fixed an editor crash when frequently updating Settings.&lt;/li&gt;
+&lt;/ul&gt;
+" data-version-date="2026-11-18 00:02:13">Version – 1.7.0</option>
+		
+			<option data-id="8278" data-version="1.7.0-beta1" data-version-changes="&lt;h3&gt;🐛 Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fixed MultiMesh painting creating duplicate batches after reopening the editor instead of continuing to add instances to an existing batch.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h3&gt;✨ New Features&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Added a &lt;strong&gt;Max Brush Size&lt;/strong&gt; preference in Settings to configure the brush size slider&#39;s upper limit. Defaults to &lt;strong&gt;20&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;🐛 Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fixed an editor crash when Settings are being frequently updated. Internal Plugin Updater now runs only when the update channel changes, rather than on every settings change.&lt;/li&gt;
+&lt;/ul&gt;
+" data-version-date="2026-11-10 19:58:00">Version – 1.7.0-beta1</option>
+		
+			<option data-id="8090" data-version="1.7.0-alpha5" data-version-changes="&lt;p&gt;✨ New Features&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;Added configurable shortcuts to adjust brush size and density:
+    Alt + Mouse Wheel Up/Down — Increase/decrease brush size.
+    Alt + Shift + Mouse Wheel Up/Down — Increase/decrease brush density.
+Added V to switch between Individual Scene and MultiMesh instancing modes.
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Changes&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;Reduced the maximum brush size from 200 to 20 for finer control with the brush size slider.
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;🐛 Fixed&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;Fixed the icon displayed in the About panel.
+&lt;/code&gt;&lt;/pre&gt;
+" data-version-date="2026-11-03 21:48:11">Version – 1.7.0-alpha5</option>
+		
+			<option data-id="7937" data-version="1.7.0-alpha3" data-version-changes="&lt;h3&gt;✨ Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Added an &lt;strong&gt;Asset Placer&lt;/strong&gt; toggle button to the 3D editor toolbar, with a Settings option to show or hide it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Toggle Asset Placer&lt;/strong&gt; is now unassigned by default instead of &lt;code&gt;Shift+A&lt;/code&gt;. Existing saved bindings are preserved; configure or clear the shortcut in Settings.&lt;/li&gt;
+&lt;li&gt;Shortcut buttons now support &lt;strong&gt;right-click to unassign&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;🐛 Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fixed OBJ asset previews failing because imported mesh resources were treated as scenes. Mesh resources are now wrapped in &lt;code&gt;MeshInstance3D&lt;/code&gt; for preview and supported by both instancing modes.&lt;/li&gt;
+&lt;li&gt;Fixed bounds calculation errors for scenes containing non-3D nodes, such as &lt;code&gt;AnimationPlayer&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+" data-version-date="2026-10-30 08:27:36">Version – 1.7.0-alpha3</option>
+		
+			<option data-id="7738" data-version="1.7.0-alpha1" data-version-changes="&lt;p&gt;Second alpha for the upcoming &lt;strong&gt;1.7.0&lt;/strong&gt; line. You can now configure how to instantiate your assets onto your scenes: Individual Scene (default and how it was done before) or MultiMesh&lt;/p&gt;
+&lt;h3&gt;MultiMesh Instancing&lt;/h3&gt;
+&lt;p&gt;Use &lt;strong&gt;MultiMesh&lt;/strong&gt; in the &lt;strong&gt;Instancing Mode&lt;/strong&gt; to batch repeated static geometry, such as foliage, rocks, and decorative props, instead of creating a separate scene instance for every placement.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Works with your existing Assets&lt;/strong&gt; — Extracts supported &lt;code&gt;MeshInstance3D&lt;/code&gt; nodes from the selected asset, preserving their nested transforms, mesh materials, and surface material overrides. Scenes containing multiple mesh nodes produce a separate batch for each mesh node.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Single placement and brush painting&lt;/strong&gt; — Uses the same placement transforms as Individual Scene mode, including snapping, randomized rotation/scale, and surface alignment.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Automatic batch reuse&lt;/strong&gt; — New placements are appended to compatible batches under the resolved Assets Parent or collection group, keeping your scene tree clean&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Undo/redo support&lt;/strong&gt; — Placement strokes can be undone and redone. Switching instancing modes finishes the current stroke and affects future placements only; existing content is not converted.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;Limitations&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Static visuals only&lt;/strong&gt; — Collision, scripts, animation, and other non-mesh scene content are not copied. Use Individual Scene mode when those behaviors are required.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;No individual scene nodes&lt;/strong&gt; — Each copy is stored as a transform inside a MultiMesh. Standard editor selection and transform tools operate on the whole batch, not individual copies.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Unsupported geometry is skipped&lt;/strong&gt; — Skinned and blend-shape meshes, top-level subtrees, and mesh subtrees separated by non-&lt;code&gt;Node3D&lt;/code&gt; parents are skipped with warnings. Hidden and meshless nodes are omitted.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Removed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Removed Shift-click place-and-focus. Placement and redo no longer automatically select placed nodes or MultiMesh batches; exit placement mode and select them manually to edit.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Reasoning: While I initially thought this might be a nice feature, it proved to be less and less important and useful with more helpful features being added to the plugin. With introduction of Instacing option I decided to let it go to reduce the coupling between placement logic and selection behavior and simplify Plugins API.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3&gt;🐛 Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fixed non-brush placement skipping randomized rotation and scale. Randomization now applies to both the initial single-asset preview and subsequent generated previews, with manual transforms applied afterward.&lt;/li&gt;
+&lt;/ul&gt;
+" data-version-date="2026-10-25 17:48:00">Version – 1.7.0-alpha1</option>
+		
+			<option data-id="5488" data-version="1.6.0" data-version-changes="&lt;h2&gt;1.6.0&lt;/h2&gt;
+
+&lt;p&gt;Version &lt;strong&gt;1.6.0&lt;/strong&gt; introduces &lt;strong&gt;Brush Mode&lt;/strong&gt; for multi-asset and continuous painting, &lt;strong&gt;automatic placement strategy detection&lt;/strong&gt;, an &lt;strong&gt;unassigned assets filter&lt;/strong&gt; in collection management, and performance improvements for large libraries.&lt;/p&gt;
+
+&lt;h3&gt;✨ New Features&lt;/h3&gt;
+
+Brush Mode (Multi-Asset Painting)
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Paint multiple assets at once&lt;/strong&gt; — Adjust &lt;strong&gt;Brush Size&lt;/strong&gt; and &lt;strong&gt;Brush Density&lt;/strong&gt; in the Placement Options to spawn scattered clusters of assets with a single click.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Continuous painting&lt;/strong&gt; — Click and drag across terrain, collision shapes, and surfaces to paint paths and dense foliage naturally.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Real-time brush previews&lt;/strong&gt; — Live preview instances display inside the brush radius with dynamic transform variations before placing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Full placement setting support&lt;/strong&gt; — Snapping, surface normal alignment, randomized rotations and scales, and parent selection rules seamlessly apply in brush mode.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Preserved single-asset placement&lt;/strong&gt; — Setting brush size to the minimum (default &lt;code&gt;1.0&lt;/code&gt;) maintains precise single-asset placement.&lt;/li&gt;
+&lt;/ul&gt;
+
+Placement &amp;amp; Workflow
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Auto Placement Strategy&lt;/strong&gt; — Automatically resolves and applies the appropriate placement strategy (Surface vs Terrain3D) based on the active scene and selected node.&lt;/li&gt;
+&lt;/ul&gt;
+
+Collection Management
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Unassigned assets filter&lt;/strong&gt; — Added an &#34;Unassigned&#34; filter chip in the Collection Management dialog to quickly find and organize assets without collections.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Batch collection updates&lt;/strong&gt; — Optimized bulk collection assignment to eliminate editor freezes when updating multiple assets in large libraries.&lt;/li&gt;
+&lt;/ul&gt;
+
+Asset Management
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Resource UID fallback&lt;/strong&gt; — Added fallback to &lt;code&gt;ResourceLoader&lt;/code&gt; when &lt;code&gt;ResourceId&lt;/code&gt; has not yet resolved &lt;code&gt;uid&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+" data-version-date="2026-08-25 16:42:17">Version – 1.6.0</option>
+		
+			<option data-id="3760" data-version="1.5.4" data-version-changes="&lt;h3&gt;🐛 Fixed&lt;/h3&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Fixed a runtime error when loading the plugin due to duplicate lines in asset_library_presenter.gd.&lt;/li&gt;
+&lt;/ul&gt;
+" data-version-date="2026-07-14 09:56:09">Version – 1.5.4</option>
+		
+			<option data-id="3213" data-version="1.5.3" data-version-changes="&lt;h3&gt;✨ New Features&lt;/h3&gt;
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;#110&lt;/strong&gt;: Improved asset library search — multi-word queries require all terms to match; prefix a term with &lt;code&gt;-&lt;/code&gt; to exclude matching assets by @DissonantVoid
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;tree rock&lt;/code&gt; — matches assets whose name contains both &lt;strong&gt;tree&lt;/strong&gt; and &lt;strong&gt;rock&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;tree -dead&lt;/code&gt; — matches assets with &lt;strong&gt;tree&lt;/strong&gt; but not &lt;strong&gt;dead&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;oak -small pine&lt;/code&gt; — matches assets with &lt;strong&gt;oak&lt;/strong&gt; and &lt;strong&gt;pine&lt;/strong&gt;, excluding names that contain &lt;strong&gt;small&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;🐛 Fixed&lt;/h3&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Fixed a crash during Terrain3D placement after switching scenes or reloading the editor.&lt;/li&gt;
+&lt;/ul&gt;
+" data-version-date="2026-07-07 14:30:25">Version – 1.5.3</option>
+		
+			<option data-id="2129" data-version="1.5.1" data-version-changes="&lt;h2&gt;1.5.1&lt;/h2&gt;
+
+&lt;h3&gt;🐛 Fixed&lt;/h3&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Fixed preview node flickering and teleporting to origin point directly after placement&lt;/li&gt;
+&lt;li&gt;Fixed missing placeholder icon warning during export for &lt;code&gt;asset_pallete_item.tscn&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+" data-version-date="2026-06-18 17:04:58">Version – 1.5.1</option>
+		
+			<option data-id="1491" data-version="1.5.0-beta3" data-version-changes="&lt;p&gt;Pre-release beta for the upcoming &lt;strong&gt;1.5.0&lt;/strong&gt; line.&lt;/p&gt;
+
+&lt;h3&gt;✨ Changes&lt;/h3&gt;
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;#104&lt;/strong&gt; (&lt;strong&gt;#105&lt;/strong&gt;): Asset palette improvements:
+&lt;ul&gt;
+&lt;li&gt;The same asset can appear in multiple palettes (slot uniqueness is per palette only)&lt;/li&gt;
+&lt;li&gt;Deleting the last palette clears its slots instead of blocking removal&lt;/li&gt;
+&lt;li&gt;Viewport overlay shows which palette is active (for example, &lt;strong&gt;Palette #2&lt;/strong&gt;) while placing assets&lt;/li&gt;
+&lt;li&gt;Palette slot buttons show the assigned asset name as a tooltip&lt;/li&gt;
+&lt;/ul&gt;&lt;/li&gt;
+&lt;li&gt;Added &lt;strong&gt;Toggle Asset Placer&lt;/strong&gt; keybinding (default: &lt;code&gt;Shift+A&lt;/code&gt;) to turn placement mode on or off from the 3D viewport without picking an asset from the library&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;🐛 Fixed&lt;/h3&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Plugin active state is tracked explicitly when hiding the dock, canceling placement, or exiting in-place transform&lt;/li&gt;
+&lt;li&gt;In-place transform (&lt;code&gt;Shift+E&lt;/code&gt;) no longer conflicts with asset placement selection state&lt;/li&gt;
+&lt;li&gt;Viewport overlay padding and layout for palette controls&lt;/li&gt;
+&lt;/ul&gt;
+" data-version-date="2026-05-23 20:24:46">Version – 1.5.0-beta3</option>
+		
+	</select>
+
+	
+	<div class="panel padded">
+		<h2 id="changelog-version-title">Changelog for version 1.7.2</h2>
+		<p class="publication-date" id="changelog-creation-date">2026-12-03 22:14:39</p>
+		<div class="asset-body" id="changelog-version-content">
+			
+				<p>No changelog provided for this version.</p>
+			
+		</div>
+	</div>
+
+
+<script>
+	// Changelog dropdown functionality
+	document.addEventListener("DOMContentLoaded", function() {
+		const versionDropdown = document.getElementById('changelog-version-dropdown');
+
+		function updateChangelogContent() {
+			const selectedOption = this.options[this.selectedIndex];
+			const version = selectedOption.getAttribute('data-version');
+			const changelog = selectedOption.getAttribute('data-version-changes');
+			const versionDate = selectedOption.getAttribute('data-version-date');
+			const changelogTitle = document.getElementById('changelog-version-title');
+			changelogTitle.textContent = `Changelog for version ${version}`;
+			const changelogDate = document.getElementById('changelog-creation-date');
+			changelogDate.textContent = `${versionDate.split(' ')[0]}`;
+			const changelogContent = document.getElementById('changelog-version-content');
+			if (!changelog) {
+				changelogContent.innerHTML = '<p>No changelog provided for this version.</p>';
+				return;
+			}
+			changelogContent.innerHTML = changelog;
+		}
+
+		versionDropdown.addEventListener('change', function() {
+			updateChangelogContent.call(this);
+		});
+		updateChangelogContent.call(versionDropdown);
+	});
+</script>
+            </div>
+            <div class="tab-content" id="asset-reviews-tab">
+				
+
+
+<div class="reviews panel padded" id="reviews">
+    <h2 class="title"><a href="#reviews">Reviews</a></h2>
+    
+    <!-- <p>Total reviews: </p> -->
+        
+            <div class="review panel border subtle padded">
+                <div class="rating">
+                    <div class="info">
+                        <span class="anchor-fix" id="review_1063"></span>
+                        
+                        <img class="positive" src="/static/images/thumbs-positive.svg" alt="">
+                        <span>
+                            
+                                Recommended
+                            
+                            
+                            by <i>HORRDEV</i> - 01 August 2026</span>
+                    </div>
+                    <div class="actions">
+                        
+                    </div>
+                </div>
+                
+                    <p class="body">Invaluable for environment art. I am so glad about the Godot community and their immense talent and skill for putting out and maintaining all these incredible extensions in the spirit of the engine: for free. Thank you so much for this.</p>
+                
+                
+            </div>
+        
+            <div class="review panel border subtle padded">
+                <div class="rating">
+                    <div class="info">
+                        <span class="anchor-fix" id="review_685"></span>
+                        
+                        <img class="positive" src="/static/images/thumbs-positive.svg" alt="">
+                        <span>
+                            
+                                Recommended
+                            
+                            
+                            by <i>maaarsmaaars</i> - 01 July 2026</span>
+                    </div>
+                    <div class="actions">
+                        
+                    </div>
+                </div>
+                
+                    <p class="body">a MUCH needed feature that is missing from the base engine. super intuitive and easy to use + works out of the box with Terrain3D. it&#39;s an editor tool, so there&#39;s no overhead or extra dependencies</p>
+                
+                
+            </div>
+        
+            <div class="review panel border subtle padded">
+                <div class="rating">
+                    <div class="info">
+                        <span class="anchor-fix" id="review_1854"></span>
+                        
+                        <img class="positive" src="/static/images/thumbs-positive.svg" alt="">
+                        <span>
+                            
+                                Recommended
+                            
+                            
+                            by <i>the_sebas0</i> - 27 October 2026</span>
+                    </div>
+                    <div class="actions">
+                        
+                    </div>
+                </div>
+                
+                
+            </div>
+        
+            <div class="review panel border subtle padded">
+                <div class="rating">
+                    <div class="info">
+                        <span class="anchor-fix" id="review_1646"></span>
+                        
+                        <img class="positive" src="/static/images/thumbs-positive.svg" alt="">
+                        <span>
+                            
+                                Recommended
+                            
+                            
+                            by <i>ZByte 16</i> - 25 September 2026</span>
+                    </div>
+                    <div class="actions">
+                        
+                    </div>
+                </div>
+                
+                
+            </div>
+        
+            <div class="review panel border subtle padded">
+                <div class="rating">
+                    <div class="info">
+                        <span class="anchor-fix" id="review_1259"></span>
+                        
+                        <img class="positive" src="/static/images/thumbs-positive.svg" alt="">
+                        <span>
+                            
+                                Recommended
+                            
+                            
+                            by <i>Michael De Luca</i> - 20 August 2026</span>
+                    </div>
+                    <div class="actions">
+                        
+                    </div>
+                </div>
+                
+                
+            </div>
+        
+            <div class="review panel border subtle padded">
+                <div class="rating">
+                    <div class="info">
+                        <span class="anchor-fix" id="review_955"></span>
+                        
+                        <img class="positive" src="/static/images/thumbs-positive.svg" alt="">
+                        <span>
+                            
+                                Recommended
+                            
+                            
+                            by <i>Hanoder</i> - 25 July 2026</span>
+                    </div>
+                    <div class="actions">
+                        
+                    </div>
+                </div>
+                
+                
+            </div>
+        
+            <div class="review panel border subtle padded">
+                <div class="rating">
+                    <div class="info">
+                        <span class="anchor-fix" id="review_711"></span>
+                        
+                        <img class="positive" src="/static/images/thumbs-positive.svg" alt="">
+                        <span>
+                            
+                                Recommended
+                            
+                            
+                            by <i>Gamegnoster</i> - 04 July 2026</span>
+                    </div>
+                    <div class="actions">
+                        
+                    </div>
+                </div>
+                
+                
+            </div>
+        
+            <div class="review panel border subtle padded">
+                <div class="rating">
+                    <div class="info">
+                        <span class="anchor-fix" id="review_695"></span>
+                        
+                        <img class="positive" src="/static/images/thumbs-positive.svg" alt="">
+                        <span>
+                            
+                                Recommended
+                            
+                            
+                            by <i>Deds Graveyard</i> - 03 July 2026</span>
+                    </div>
+                    <div class="actions">
+                        
+                    </div>
+                </div>
+                
+                
+            </div>
+        
+            <div class="review panel border subtle padded">
+                <div class="rating">
+                    <div class="info">
+                        <span class="anchor-fix" id="review_481"></span>
+                        
+                        <img class="positive" src="/static/images/thumbs-positive.svg" alt="">
+                        <span>
+                            
+                                Recommended
+                            
+                            
+                            by <i>Tyler Febonio</i> - 20 June 2026</span>
+                    </div>
+                    <div class="actions">
+                        
+                    </div>
+                </div>
+                
+                
+            </div>
+        
+    
+
+    <!-- Submit review form -->
+    
+        <p style="opacity: 0.7; text-align: center; font-weight: 300;"><a href="/login">Login</a> to write a review.</p>
+    
+</div>
+			</div>
+		</div>
+	</section>
+
+	<div>
+		<aside>
+			<div class="info panel padded">
+				<img class="thumbnail" alt="Thumbnail" src="https://asset-store-prod.fra1.digitaloceanspaces.com/assets/744/Thumbnail4.jpg" alt="Current thumbnail">
+				<h1 class="overflow-ellipsis">Godot Asset Placer</h1>
+				<div class="publisher">
+					<p class="by">by <a href="/publisher/levinzonr/">Roman Levinzon</a></p>
+					
+				</div>
+				<p class="summary">Godot Editor plugin for fast 3D asset placement, organization, and scene population with snapping, palettes, and collections.</p>
+				<hr>
+				
+				
+
+				<a href="#reviews" class="reviews">
+					
+					
+						<span class="positive">Reviews: <span class="number">positive</span> (9)</span>
+					
+				</a>
+
+				<p>Type: Addon</p>
+				<p>License: <a href="https://choosealicense.com/licenses/mit/" target="_blank">MIT</a></p>
+				
+				<p>Source: <a href="https://github.com/levinzonr/godot-asset-placer" target="_blank">View source code</a></p>
+				
+				<p>Last Updated: 04 December 2026</p>
+				
+				
+				<p class="tags"><a class="tag-3d" href="/search/?query=%233d">3D</a><a class="tag-gdscript" href="/search/?query=%23gdscript">GDScript</a><a class="tag-leveldesign" href="/search/?query=%23leveldesign">Level Design</a><a class="tag-tool" href="/search/?query=%23tool">Tool</a><a class="tag-assetmanagement" href="/search/?query=%23assetmanagement">Asset Management</a></p>
+				
+				
+					<hr>
+					<p>This Item Uses AI</p>
+					
+						<p class="muted">LLM is used as any other tool during the development such as autocomplete inside the IDE or high-level planning. There was also this one Cursor Agent review  and contribution May 2026 :) </p>
+					
+				
+				
+					
+					
+						<hr>
+						<div class="download-button-and-version-selector">
+							<a id="download-button"
+								href="/asset/levinzonr/godot-asset-placer/download/9222/"
+								data-download-url-template="/asset/levinzonr/godot-asset-placer/download/DOWNLOAD_ID_PLACEHOLDER/"
+								class="button primary">Download <span class="version"></span> <span class="download-size-info muted">(194.02 KB)</span>
+							</a>
+							<div class="download-version-button">
+								<select id="version-dropdown" autocomplete="off">
+									
+										
+											<option data-id="9222" data-version="1.7.2" data-min-display-version="4.4" data-max-display-version="None" data-notes="" data-size="194.02 KB" data-url="/asset/levinzonr/godot-asset-placer/download/9222/" data-min-version="40000400000" data-max-version="None" data-stable="True"value="assets/744/godot-asset-placer-1.7.2.zip" selected>Version – 1.7.2</option>
+										
+									
+										
+											<option data-id="9135" data-version="1.7.1" data-min-display-version="4.4" data-max-display-version="None" data-notes="" data-size="193.85 KB" data-url="/asset/levinzonr/godot-asset-placer/download/9135/" data-min-version="40000400000" data-max-version="None" data-stable="True"value="assets/744/godot-asset-placer-1.7.1.zip" >Version – 1.7.1</option>
+										
+									
+										
+											<option data-id="8556" data-version="1.7.0" data-min-display-version="4.4" data-max-display-version="None" data-notes="" data-size="193.67 KB" data-url="/asset/levinzonr/godot-asset-placer/download/8556/" data-min-version="40000400000" data-max-version="None" data-stable="True"value="assets/744/godot-asset-placer-1.7.0.zip" >Version – 1.7.0</option>
+										
+									
+										
+											<option data-id="8278" data-version="1.7.0-beta1" data-min-display-version="4.4" data-max-display-version="None" data-notes="" data-size="197.00 KB" data-url="/asset/levinzonr/godot-asset-placer/download/8278/" data-min-version="40000400000" data-max-version="None" data-stable="False"value="assets/744/godot-asset-placer-1.7.0-beta1.zip" >&#9888; Version – 1.7.0-beta1</option>
+										
+									
+										
+											<option data-id="8090" data-version="1.7.0-alpha5" data-min-display-version="None" data-max-display-version="None" data-notes="" data-size="197.32 KB" data-url="/asset/levinzonr/godot-asset-placer/download/8090/" data-min-version="None" data-max-version="None" data-stable="False"value="assets/744/godot-asset-placer-1.7.0-alpha51.zip" >&#9888; Version – 1.7.0-alpha5</option>
+										
+									
+										
+											<option data-id="7937" data-version="1.7.0-alpha3" data-min-display-version="4.4" data-max-display-version="None" data-notes="" data-size="181.96 KB" data-url="/asset/levinzonr/godot-asset-placer/download/7937/" data-min-version="40000400000" data-max-version="None" data-stable="False"value="assets/744/godot-asset-placer-1.7.0-alpha3-2.zip" >&#9888; Version – 1.7.0-alpha3</option>
+										
+									
+										
+											<option data-id="7738" data-version="1.7.0-alpha1" data-min-display-version="4.4" data-max-display-version="None" data-notes="" data-size="182.06 KB" data-url="/asset/levinzonr/godot-asset-placer/download/7738/" data-min-version="40000400000" data-max-version="None" data-stable="False"value="assets/744/godot-asset-placer-1.7.0-alpha2.zip" >&#9888; Version – 1.7.0-alpha1</option>
+										
+									
+										
+											<option data-id="5488" data-version="1.6.0" data-min-display-version="4.4" data-max-display-version="None" data-notes="" data-size="170.28 KB" data-url="/asset/levinzonr/godot-asset-placer/download/5488/" data-min-version="40000400000" data-max-version="None" data-stable="True"value="assets/744/godot-asset-placer-1.6.0.zip" >Version – 1.6.0</option>
+										
+									
+										
+											<option data-id="3760" data-version="1.5.4" data-min-display-version="4.4" data-max-display-version="None" data-notes="" data-size="164.41 KB" data-url="/asset/levinzonr/godot-asset-placer/download/3760/" data-min-version="40000400000" data-max-version="None" data-stable="True"value="assets/744/godot-asset-placer-1.5.4.zip" >Version – 1.5.4</option>
+										
+									
+										
+											<option data-id="3213" data-version="1.5.3" data-min-display-version="4.4" data-max-display-version="None" data-notes="" data-size="164.42 KB" data-url="/asset/levinzonr/godot-asset-placer/download/3213/" data-min-version="40000400000" data-max-version="None" data-stable="True"value="assets/744/godot-asset-placer-1.5.3.zip" >Version – 1.5.3</option>
+										
+									
+										
+											<option data-id="2129" data-version="1.5.1" data-min-display-version="4.4" data-max-display-version="None" data-notes="" data-size="163.68 KB" data-url="/asset/levinzonr/godot-asset-placer/download/2129/" data-min-version="40000400000" data-max-version="None" data-stable="True"value="assets/744/godot-asset-placer-main1.zip" >Version – 1.5.1</option>
+										
+									
+										
+											<option data-id="1491" data-version="1.5.0-beta3" data-min-display-version="4.4" data-max-display-version="None" data-notes="" data-size="163.69 KB" data-url="/asset/levinzonr/godot-asset-placer/download/1491/" data-min-version="40000400000" data-max-version="None" data-stable="True"value="assets/744/godot-asset-placer-main.zip" >Version – 1.5.0-beta3</option>
+										
+									
+								</select>
+								<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg"><title>version selector</title><path d="M76 137L200 263L324 137" stroke="white" stroke-width="30"/></svg>
+							</div>
+						</div>
+						<div id="unstable-warning" hidden>The publisher has marked this version as unstable due to experimental or untested features.</div>
+						
+							<p class="logged-out-terms">By downloading this asset, you agree to the <a href="/terms/" target="_blank">terms</a>.</p>
+						
+
+						<p style="margin-top: 20px; opacity: 0.6;">Check Compatibility:</p>
+						<select id="godot-version-dropdown" class="version-dropdown" autocomplete="off">
+							
+								<option value="None">Godot version – None</option>
+							
+								<option value="40000800000">Godot version – Godot 4.8</option>
+							
+								<option value="40000700002">Godot version – Godot 4.7.2</option>
+							
+								<option value="40000700001">Godot version – Godot 4.7.1</option>
+							
+								<option value="40000700000">Godot version – Godot 4.7</option>
+							
+								<option value="40000600003">Godot version – Godot 4.6.3</option>
+							
+								<option value="40000600002">Godot version – Godot 4.6.2</option>
+							
+								<option value="40000600001">Godot version – Godot 4.6.1</option>
+							
+								<option value="40000600000">Godot version – Godot 4.6</option>
+							
+								<option value="40000500002">Godot version – Godot 4.5.2</option>
+							
+								<option value="40000500001">Godot version – Godot 4.5.1</option>
+							
+								<option value="40000500000">Godot version – Godot 4.5</option>
+							
+								<option value="40000400001">Godot version – Godot 4.4.1</option>
+							
+								<option value="40000400000">Godot version – Godot 4.4</option>
+							
+								<option value="40000300000">Godot version – Godot 4.3</option>
+							
+								<option value="40000200002">Godot version – Godot 4.2.2</option>
+							
+								<option value="40000200001">Godot version – Godot 4.2.1</option>
+							
+								<option value="40000200000">Godot version – Godot 4.2</option>
+							
+								<option value="40000100004">Godot version – Godot 4.1.4</option>
+							
+								<option value="40000100003">Godot version – Godot 4.1.3</option>
+							
+								<option value="40000100002">Godot version – Godot 4.1.2</option>
+							
+								<option value="40000100001">Godot version – Godot 4.1.1</option>
+							
+								<option value="40000100000">Godot version – Godot 4.1</option>
+							
+								<option value="40000000004">Godot version – Godot 4.0.4</option>
+							
+								<option value="40000000003">Godot version – Godot 4.0.3</option>
+							
+								<option value="40000000002">Godot version – Godot 4.0.2</option>
+							
+								<option value="40000000001">Godot version – Godot 4.0.1</option>
+							
+								<option value="40000000000">Godot version – Godot 4.0</option>
+							
+								<option value="30000700000">Godot version – Godot 3.7</option>
+							
+								<option value="30000600003">Godot version – Godot 3.6.3</option>
+							
+								<option value="30000600002">Godot version – Godot 3.6.2</option>
+							
+								<option value="30000600001">Godot version – Godot 3.6.1</option>
+							
+								<option value="30000600000">Godot version – Godot 3.6</option>
+							
+								<option value="30000500003">Godot version – Godot 3.5.3</option>
+							
+								<option value="30000500002">Godot version – Godot 3.5.2</option>
+							
+								<option value="30000500001">Godot version – Godot 3.5.1</option>
+							
+								<option value="30000500000">Godot version – Godot 3.5</option>
+							
+								<option value="30000400005">Godot version – Godot 3.4.5</option>
+							
+								<option value="30000400004">Godot version – Godot 3.4.4</option>
+							
+								<option value="30000400003">Godot version – Godot 3.4.3</option>
+							
+								<option value="30000400002">Godot version – Godot 3.4.2</option>
+							
+								<option value="30000400001">Godot version – Godot 3.4.1</option>
+							
+								<option value="30000400000">Godot version – Godot 3.4</option>
+							
+								<option value="30000300004">Godot version – Godot 3.3.4</option>
+							
+								<option value="30000300003">Godot version – Godot 3.3.3</option>
+							
+								<option value="30000300002">Godot version – Godot 3.3.2</option>
+							
+								<option value="30000300001">Godot version – Godot 3.3.1</option>
+							
+								<option value="30000300000">Godot version – Godot 3.3</option>
+							
+								<option value="30000200003">Godot version – Godot 3.2.3</option>
+							
+								<option value="30000200002">Godot version – Godot 3.2.2</option>
+							
+								<option value="30000200001">Godot version – Godot 3.2.1</option>
+							
+								<option value="30000200000">Godot version – Godot 3.2</option>
+							
+								<option value="30000100002">Godot version – Godot 3.1.2</option>
+							
+								<option value="30000100001">Godot version – Godot 3.1.1</option>
+							
+								<option value="30000100000">Godot version – Godot 3.1</option>
+							
+								<option value="30000000006">Godot version – Godot 3.0.6</option>
+							
+								<option value="30000000005">Godot version – Godot 3.0.5</option>
+							
+								<option value="30000000004">Godot version – Godot 3.0.4</option>
+							
+								<option value="30000000003">Godot version – Godot 3.0.3</option>
+							
+								<option value="30000000002">Godot version – Godot 3.0.2</option>
+							
+								<option value="30000000001">Godot version – Godot 3.0.1</option>
+							
+								<option value="30000000000">Godot version – Godot 3.0</option>
+							
+						</select>
+						<br>
+						
+							<button id="library-add-btn" class="button secondary" data-donation-link="" data-donation-text="" hx-put="/library/levinzonr/godot-asset-placer/" hx-swap="outerHTML">Add To Library</button>
+						
+						<hr>
+						<!-- TODO: style this and it should be updated whenever a different upload version is selected -->
+						<div id="version-info">
+							
+								
+									Version Info: None
+								
+								
+									<br>
+									Minimum Godot Version: 4.4
+								
+								
+							
+						</div>
+					
+				
+
+			</div>
+			
+
+			
+
+			
+		</aside>
+
+	</div>
+
+	<dialog id="donation-dialog" class="align-center">
+		<h3 style="margin-bottom: 10px;">Consider supporting the creators!</h3>
+		<p id="donation-text">If you enjoyed this asset consider supporting its creator. Follow the link below.</p>
+		<div class="dialog-actions">
+			<button id="donation-close" type="button" class="button small">Close</button>
+			<a target="_blank" href="" class="button small primary">Go to donation page</a>
+		</div>
+	</dialog>
+</main>
+
+<script>
+	const versionDropdown = document.getElementById('version-dropdown');
+	if (versionDropdown) {
+		versionDropdown.addEventListener('change', function() {
+			const selectedOption = this.options[this.selectedIndex];
+			const stableVersion = selectedOption.getAttribute('data-stable');
+			const godotMinVersion = selectedOption.getAttribute('data-min-display-version');
+			const godotMaxVersion = selectedOption.getAttribute('data-max-display-version');
+			const versionNotes = selectedOption.getAttribute('data-notes');
+			const versionInfo = document.getElementById('version-info');
+			const unstableWarning = document.getElementById('unstable-warning');
+			const downloadButton = document.getElementById('download-button');
+
+			let newHTML = ``
+			if (stableVersion == 'False') {
+				unstableWarning.hidden = false;
+				downloadButton.classList.add('unstable');
+			} else {
+				unstableWarning.hidden = true;
+				downloadButton.classList.remove('unstable');
+			}
+			if (versionNotes) {
+				newHTML = newHTML + `<div class="tooltip" >Version info<sup>&#9432;</sup>:
+											<span class="tooltiptext">${versionNotes}</span>
+										</div>
+										<br>`;
+			} else {
+				newHTML = newHTML + `Version Info:<br>`;
+			}
+			if (godotMinVersion != 'None') {
+				newHTML = newHTML + `Minimum Godot Version: ${godotMinVersion} <br>`;
+			}
+			if (godotMaxVersion != 'None') {
+				newHTML = newHTML + `Maximum Godot Version: ${godotMaxVersion}`;
+			}
+
+			versionInfo.innerHTML = newHTML
+
+			const urlTemplate = downloadButton.getAttribute('data-download-url-template');
+			const newDownloadId = selectedOption.getAttribute('data-id');
+			downloadButton.href = urlTemplate.replace('DOWNLOAD_ID_PLACEHOLDER', newDownloadId);
+		});
+	};
+</script>
+
+<script>
+	// Filter versions based on selected Godot version
+	document.addEventListener("DOMContentLoaded", () => {
+		const godotDropdown = document.getElementById("godot-version-dropdown");
+		const versionDropdown = document.getElementById("version-dropdown");
+		const downloadButton = document.getElementById("download-button");
+
+		if (!godotDropdown || !versionDropdown || !downloadButton) {
+			return; // No downloads present
+		}
+
+		const godotOptions = Array.from(godotDropdown.options);
+		const downloadOptions = Array.from(versionDropdown.options);
+
+		function isCompatible(godotVersion, min, max) {
+			if (isNaN(godotVersion)) return true;
+			if (!isNaN(min) && godotVersion < min) return false;
+			if (!isNaN(max) && godotVersion > max) return false;
+			return true;
+		}
+
+
+		function filterGodotVersions() {
+			let firstVisible = -1;
+
+			godotOptions.forEach((option, index) => {
+				const godotVersion = parseInt(option.value);
+
+				const supported = downloadOptions.some(download => {
+					const min = parseInt(download.dataset.minVersion);
+					const max = parseInt(download.dataset.maxVersion);
+					return isCompatible(godotVersion, min, max);
+				});
+
+				option.style.display = supported ? "block" : "none";
+
+				if (supported && firstVisible === -1) {
+					firstVisible = index;
+				}
+			});
+
+			if (firstVisible >= 0) {
+				godotDropdown.selectedIndex = firstVisible;
+			}
+		}
+
+		function filterAssetVersions() {
+			const selectedGodot = parseInt(godotDropdown.value);
+			let firstVisible = -1;
+
+			downloadOptions.forEach((option, index) => {
+				const min = parseInt(option.dataset.minVersion);
+				const max = parseInt(option.dataset.maxVersion);
+
+				const compatible = isCompatible(selectedGodot, min, max);
+
+				option.style.display = compatible ? "block" : "none";
+
+				if (compatible && firstVisible === -1) {
+					firstVisible = index;
+				}
+			});
+
+			const current = versionDropdown.selectedOptions[0];
+			if (!current || current.style.display === "none") {
+				versionDropdown.selectedIndex = firstVisible;
+			}
+
+			const agreeCheckbox = document.getElementById('agree_terms');
+			const dropdownWrapper = document.querySelector('.download-version-button');
+
+			const isDisabled = firstVisible < 0 || (agreeCheckbox && !agreeCheckbox.checked);
+			downloadButton.classList.toggle("button-disabled", isDisabled);
+			if (dropdownWrapper) {
+				dropdownWrapper.classList.toggle("button-disabled", isDisabled);
+			}
+
+			// update for size/version display
+			versionDropdown.dispatchEvent(new Event("change"));
+		}
+
+		filterGodotVersions();
+		filterAssetVersions();
+
+		godotDropdown.addEventListener("change", filterAssetVersions);
+	});
+</script>
+
+<script>
+/*
+Download button functionality
+*/
+document.addEventListener("DOMContentLoaded", () => {
+	// Handle version selection for download button
+	let downloadButton = document.querySelector('#download-button');
+	let downloadSize = document.querySelector('#download-button .download-size-info');
+	let downloadVersion = document.querySelector('#download-button .version');
+	let downloadDropdown = document.querySelector('#version-dropdown');
+	let downloadVersionWrapper = document.querySelector('.download-version-button');
+
+	// Update the information in the download button
+	function updateDownloadButton() {
+		if (downloadButton && downloadSize && downloadDropdown) {
+			let opt = downloadDropdown.options[downloadDropdown.selectedIndex];
+			downloadSize.textContent = `(${opt.dataset.size})`;
+			downloadVersion.textContent = `- ${opt.dataset.version}`;
+			// If there is only one option, hide the version selector
+			if (downloadDropdown.options.length <= 1) {
+				downloadVersionWrapper.style.display = 'none';
+			} else {
+				downloadVersionWrapper.style.display = 'block';
+				downloadButton.classList.add('with-version-selector');
+			}
+			document.querySelector('.download-version-button').style.height = `${downloadButton.offsetHeight}px`;
+		}
+	}
+	// Update download button on window resize (this can happen when the button goes to two lines in smaller screens)
+	window.addEventListener('resize', updateDownloadButton);
+	// Dropdown changed, update download button information
+	downloadDropdown.addEventListener('change', updateDownloadButton);
+
+	// Initialize download button with the first option
+	updateDownloadButton();
+});
+</script>
+
+<script>
+	document.addEventListener("DOMContentLoaded", function() {
+		const agreeCheckbox = document.getElementById('agree_terms');
+		const checkboxContainer = document.querySelector('.terms-checkbox-container');
+		const dropdownWrapper = document.querySelector('.download-version-button');
+		const downloadButton = document.getElementById("download-button");
+		const versionDropdown = document.getElementById('version-dropdown');
+
+		function setDownloadButtonDisabled(disabled) {
+			if (!downloadButton) return;
+			if (disabled) {
+				downloadButton.classList.add('button-disabled');
+				downloadButton.addEventListener('click', preventClick, true);
+				dropdownWrapper.classList.add('button-disabled');
+			} else {
+				downloadButton.classList.remove('button-disabled');
+				downloadButton.removeEventListener('click', preventClick, true);
+				dropdownWrapper.classList.remove('button-disabled');
+			}
+		}
+
+		function preventClick(e) {
+			if (checkboxContainer) {
+				checkboxContainer.classList.add('highlighted');
+				setTimeout(() => {
+					checkboxContainer.classList.remove('highlighted');
+				}, 2000);
+			}
+			e.preventDefault();
+			e.stopPropagation();
+		}
+
+		if (agreeCheckbox && downloadButton && versionDropdown) {
+			setDownloadButtonDisabled(!agreeCheckbox.checked);
+			agreeCheckbox.addEventListener('change', function() {
+				setDownloadButtonDisabled(!agreeCheckbox.checked);
+			});
+		}
+	});
+</script>
+
+<script>
+	document.addEventListener("DOMContentLoaded", function() {
+		const donationDialog = document.getElementById("donation-dialog");
+		const closeButton = document.getElementById("donation-close");
+		const donationText = document.getElementById("donation-text");
+		const libraryButton = document.getElementById("library-add-btn");
+		if (!libraryButton) return;
+
+		libraryButton.addEventListener("click", function () {
+			if (libraryButton.dataset.donationLink) {
+				if (libraryButton.dataset.donationText) {
+					donationText.innerText = libraryButton.dataset.donationText
+				};
+				donationDialog.showModal();
+			}
+		});
+
+		closeButton.addEventListener("click", function() {
+			donationDialog.close();
+		});
+	});
+
+</script>
+
+<script>
+	// Handle tab switching (for example when you click a link to see the #reviews)
+	document.addEventListener("DOMContentLoaded", () => {
+		const tabs = document.querySelectorAll('.tabs .tab');
+		const showTab = (tab, updateHash = true) => {
+			tabs.forEach(t => t.classList.remove('active', 'input-themed'));
+			document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+			tab.classList.add('active', 'input-themed');
+			document.getElementById(tab.dataset.contentId).classList.add('active');
+			if (updateHash) {
+				history.replaceState(null, '', `#${tab.dataset.contentId.replace(/^asset-|-tab$/g, '')}`);
+			}
+		};
+
+		if (location.hash) {
+			const target = document.querySelector(`.tab[data-content-id="asset-${location.hash.slice(1)}-tab"]`);
+			if (target) showTab(target, false);
+		}
+
+		tabs.forEach(tab => tab.addEventListener('click', () => showTab(tab, true)));
+	});
+</script>
+	
+<footer>
+	<p>The Asset Store is being developed and is currently in <strong>beta</strong>. If you would like to know the latest changes visit our <a href="/changelog">changelog</a>. For our future plans, visit our <a href="/roadmap">roadmap</a>.</p>
+	<p>If you found any issue or if you have a suggestion, please create an issue in our <a href="https://github.com/godotengine/godot-asset-store-tracker">issue tracker</a>.</p>
+    <br>
+    <p><a href="/terms/">Terms</a> – <a href="/help/">Help</a> – <a href="/guidelines/">Guidelines</a></p>
+    <br>
+	<p>&copy; 2025-2026 - Godot Asset Store by <a href="https://godot.foundation">Godot Foundation</a>.</p>
+</footer>
+
+	<script src="/static/main.js"></script>
+	<script src="/static/js/search.js"></script>
+	<script src="/static/js/tags.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b11b2bce51cb0a',t:'MTc5NzQ1OTk0OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b11b2bce51cb0a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+
+<script>
+	function errorhandler(errorMessage) {
+		console.error("Redirecting to error page:", errorMessage);
+		window.alert(errorMessage);
+	}
+
+	document.body.addEventListener("htmx:targetError", () => 
+		errorhandler("An unexpected error occurred while processing your request.")
+	);
+	document.body.addEventListener("htmx:onLoadError", () => 
+		errorhandler("Failed to load content. The server might be down or unreachable.")
+	);
+	document.body.addEventListener("htmx:timeout", () => 
+		errorhandler("The request timed out. Please check your internet connection.")
+	);
+	document.body.addEventListener("htmx:onLoadError", ev => console.log(ev));
+</script>
+<script>
+	// Show banner if user is redirect from old domain.
+	document.addEventListener("DOMContentLoaded", function() {
+		const url = new URL(window.location);
+
+		if (url.searchParams.get('url_changed') === 'true') {
+			document.getElementById('redirect-banner').style.display = 'block';
+
+			// Remove the param to avoid people from sharing URLs with it
+			url.searchParams.delete('url_changed');
+			history.replaceState(null, '', url.pathname + url.search);
+		}
+	});
+</script>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ponte e arquipélago · Inspeção visual</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:3vw;max-width:1380px;background:#10232e;color:#faf6ed;font:16px system-ui}h1{margin:0 0 12px}button{font:inherit;border:0;border-radius:22px;padding:9px 18px;margin:0 6px 10px 0;background:#254456;color:white;cursor:pointer}button[aria-pressed=true]{color:#10232e;background:#86ebcd}figure{margin:10px 0;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:12px}img{position:absolute;width:100%;display:block}#after{clip-path:inset(0 0 0 var(--p))}i{position:absolute;height:100%;width:2px;background:white;left:var(--p)}input{width:100%;margin:0;accent-color:#86ebcd}a{color:#86ebcd}footer{display:flex;justify-content:space-between}p{color:#c3d7de;line-height:1.5}
+</style>
+<h1>Ponte e arquipélago</h1>
+<p>Arraste a barra ou use as setas para comparar as capturas em 1280 × 720. As ondas e as nuvens estão em momentos diferentes da animação.</p>
+<nav></nav>
+<figure style="--p:50%"><img id="before" alt="Antes"><img id="after" alt="Depois"><i></i></figure>
+<input type="range" aria-label="Posição da divisão" min="0" max="100" value="50">
+<footer><a>Antes · Forward+</a><a>Depois · Forward Mobile</a></footer>
+<script>
+const fig=document.querySelector('figure'),bar=document.querySelector('input');
+bar.oninput=()=>fig.style.setProperty('--p',bar.value+'%');
+for(const [n,title] of [[43,'Ponte'],[44,'Arquipélago'],[0,'Mapa geral']]){
+ const b=document.createElement('button'); b.textContent=title;
+ b.onclick=()=>{
+ for(const btn of document.querySelectorAll('button'))btn.setAttribute('aria-pressed',btn===b);
+ document.querySelectorAll('img').forEach((im,j)=>{im.src='vistas/'+(200+j*100+n)+'.png';document.querySelectorAll('a')[j].href=im.src});
+ };
+ document.querySelector('nav').append(b);
+}
+document.querySelector('button').click();
+</script></html>

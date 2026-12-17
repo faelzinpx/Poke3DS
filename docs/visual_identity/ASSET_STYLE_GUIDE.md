@@ -1,0 +1,10 @@
+# Guia visual dos assets
+
+A referência de composição é **The Seven Deadly Sins: Origin**. Use diferenças claras de altura, camadas no horizonte, percursos legíveis e massas rochosas que dão escala. **Pokémon Winds and Waves** informa a simplificação cartoon moderna, as copas em camadas e as diferenças de cor entre areia, rocha, vegetação e água. Use os arquivos do catálogo para justificar a adaptação de forma, escala, material ou luz de cada peça original. [Análise comparativa](../../REFERENCIAS_VISUAIS/ANALISE_IDENTIDADE_VISUAL.md)
+
+- **Modelagem e proporções.** Priorize silhueta legível à distância, junções naturais e detalhes que acompanham a escala da peça. Concentre geometria onde ela altera a forma ou a sombra. Use a biblioteca gratuita do Nature MegaKit como referência inicial de acabamento. Compare tronco, copa e volume de rochas com seus modelos importados antes de fixar padrões.
+- **Materiais e cores.** Trabalhe com massas de cor e variação localizada. Use rugosidade, normais e gradientes suaves para separar superfícies. Teste a paleta sob luz diurna e contraluz. Mantenha o contraste em pontos de interesse e a vegetação em camadas distinguíveis.
+- **Vegetação.** Varie altura, largura de copa e densidade. Alterne árvores dominantes, arbustos e cobertura rasteira. Folhagem fina precisa manter leitura com LOD e em movimento.
+- **Rochas e solo.** Paredões com superfícies altas e irregulares, estratos legíveis e contatos convincentes com o terreno. Trilhas devem se distinguir pelo material e pela distribuição de plantas. [Guia de montanhas](MOUNTAIN_STYLE_GUIDE.md)
+- **Água.** Diferencie costa rasa, rio e água profunda pela cor, movimento e contato com as margens. Ajuste espuma à escala e avalie o shader em diferentes ângulos e profundidades antes de adotá-lo.
+- **Consistência entre kits.** Compare escala, detalhe, saturação, rugosidade e sombra em uma mesma iluminação. Modular Cliffs fica como referência de prototipagem por seu acabamento low poly. Medieval Village fornece peças de construção sujeitas à revisão de escala e material.
